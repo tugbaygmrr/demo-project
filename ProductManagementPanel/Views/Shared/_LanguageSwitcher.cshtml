@@ -1,0 +1,55 @@
+@using Microsoft.Extensions.Localization
+@using ProductManagementPanel.Resources
+@inject IStringLocalizer<SharedResource> L
+@{
+    var swLang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var swReturn = Context.Request.Path + Context.Request.QueryString;
+    var currentFlag = swLang == "en" ? "flag-gb" : "flag-tr";
+}
+
+@* SVG flag symbols (defined once, referenced by <use>) *@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="flag-tr" viewBox="0 0 30 20">
+        <rect width="30" height="20" fill="#e30a17" />
+        <circle cx="12" cy="10" r="5" fill="#fff" />
+        <circle cx="13.5" cy="10" r="4" fill="#e30a17" />
+        <path fill="#fff" d="M18 7 18.67 9.07 20.85 9.07 18.67 10.35 19.76 12.43 18 11.15 16.24 12.43 17.33 10.35 15.15 9.07 17.33 9.07Z" />
+    </symbol>
+    <symbol id="flag-gb" viewBox="0 0 60 30">
+        <clipPath id="ukclip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+        <rect width="60" height="30" fill="#012169" />
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+        <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukclip)" stroke="#c8102e" stroke-width="4" />
+        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+        <path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6" />
+    </symbol>
+</svg>
+
+<div class="dropdown">
+    <a href="#" class="btn btn-sm btn-outline-secondary dropdown-toggle d-inline-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false" title="@L["Dil"]">
+        <svg class="flag"><use href="#@currentFlag" /></svg>
+        <span class="text-uppercase fw-semibold">@swLang</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+            <form asp-controller="Culture" asp-action="Set" method="post" class="m-0">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="culture" value="tr" />
+                <input type="hidden" name="returnUrl" value="@swReturn" />
+                <button type="submit" class="dropdown-item d-flex align-items-center gap-2 @(swLang == "tr" ? "active" : "")">
+                    <svg class="flag"><use href="#flag-tr" /></svg> @L["Türkçe"]
+                </button>
+            </form>
+        </li>
+        <li>
+            <form asp-controller="Culture" asp-action="Set" method="post" class="m-0">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="culture" value="en" />
+                <input type="hidden" name="returnUrl" value="@swReturn" />
+                <button type="submit" class="dropdown-item d-flex align-items-center gap-2 @(swLang == "en" ? "active" : "")">
+                    <svg class="flag"><use href="#flag-gb" /></svg> @L["İngilizce"]
+                </button>
+            </form>
+        </li>
+    </ul>
+</div>

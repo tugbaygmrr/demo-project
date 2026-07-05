@@ -1,0 +1,102 @@
+@model List<SupplierListItem>
+@{
+    ViewData["Title"] = "Tedarikçiler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="text-muted small">@L["{0} tedarikçi", Model.Count]</div>
+    <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> @L["Tedarikçi Ekle"]</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-truck"></i>
+                <h5>@L["Henüz tedarikçi yok"]</h5>
+                <p class="text-muted">@L["İlk tedarikçinizi ekleyin."]</p>
+                <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> @L["Tedarikçi Ekle"]</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@L["Tedarikçi"]</th>
+                            <th>@L["Yetkili Kişi"]</th>
+                            <th>@L["İletişim"]</th>
+                            <th class="text-center">@L["Ürün Sayısı"]</th>
+                            <th class="text-end">@L["İşlemler"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var s = item.Supplier;
+                            <tr>
+                                <td class="fw-semibold">@s.Name</td>
+                                <td class="text-muted small">@(string.IsNullOrWhiteSpace(s.ContactName) ? "—" : s.ContactName)</td>
+                                <td class="small">
+                                    @if (!string.IsNullOrWhiteSpace(s.Email))
+                                    {
+                                        <div><i class="bi bi-envelope text-muted"></i> @s.Email</div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(s.Phone))
+                                    {
+                                        <div><i class="bi bi-telephone text-muted"></i> @s.Phone</div>
+                                    }
+                                    @if (string.IsNullOrWhiteSpace(s.Email) && string.IsNullOrWhiteSpace(s.Phone))
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <a asp-controller="Products" asp-action="Index" class="badge bg-light text-dark border text-decoration-none">@L["{0} ürün", item.ProductCount]</a>
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm">
+                                        <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-outline-primary" title="@L["Düzenle"]"><i class="bi bi-pencil"></i></a>
+                                        <button type="button" class="btn btn-outline-danger js-delete" data-id="@s.Id" data-name="@s.Name" title="@L["Sil"]"><i class="bi bi-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+<form id="deleteForm" method="post" asp-action="Delete" class="d-none">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" id="deleteId" />
+</form>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.js-delete').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const { id, name } = btn.dataset;
+                Swal.fire({
+                    title: '@L["Tedarikçi silinsin mi?"]',
+                    html: `<strong>${name}</strong> @L["kaldırılacak. Ürünler silinmez, tedarikçi bağlantısı kalkar."]`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    confirmButtonText: '<i class="bi bi-trash"></i> @L["Evet, sil"]',
+                    cancelButtonText: '@L["Vazgeç"]'
+                }).then(r => {
+                    if (r.isConfirmed) {
+                        document.getElementById('deleteId').value = id;
+                        window.showLoading();
+                        document.getElementById('deleteForm').submit();
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,60 @@
+@model List<Product>
+@{
+    var outOfStock = Model.Count(p => p.StockQuantity == 0);
+    var total = Model.Count;
+}
+
+<div class="dropdown">
+    <a href="#" class="btn btn-sm btn-outline-secondary position-relative" data-bs-toggle="dropdown" aria-expanded="false" title="@L["Stok Uyarıları"]">
+        <i class="bi bi-bell"></i>
+        @if (total > 0)
+        {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill @(outOfStock > 0 ? "bg-danger" : "bg-warning text-dark")">
+                @total
+                <span class="visually-hidden">@L["Stok Uyarıları"]</span>
+            </span>
+        }
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" style="min-width: 320px;">
+        <li class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
+            <span class="fw-semibold"><i class="bi bi-bell me-1"></i>@L["Stok Uyarıları"]</span>
+            <span class="badge bg-light text-dark border">@total</span>
+        </li>
+        @if (total == 0)
+        {
+            <li class="px-3 py-4 text-center text-muted small">
+                <i class="bi bi-check2-circle text-success d-block mb-1" style="font-size:1.5rem;"></i>
+                @L["Tüm ürünlerin stoğu yeterli"]
+            </li>
+        }
+        else
+        {
+            @foreach (var p in Model.Take(8))
+            {
+                <li>
+                    <a class="dropdown-item d-flex justify-content-between align-items-center" asp-controller="StockMovements" asp-action="Create" asp-route-productId="@p.Id">
+                        <span class="text-truncate me-2" style="max-width:190px;">@L[p.Name]</span>
+                        @if (p.StockQuantity == 0)
+                        {
+                            <span class="badge bg-danger-subtle text-danger">@L["Stokta yok"]</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning-subtle text-warning-emphasis">@L["{0} adet", p.StockQuantity]</span>
+                        }
+                    </a>
+                </li>
+            }
+            @if (total > 8)
+            {
+                <li class="px-3 py-1 text-center text-muted small">@L["+{0} tane daha", total - 8]</li>
+            }
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <a class="dropdown-item text-center text-accent fw-semibold" asp-controller="Products" asp-action="Index" asp-route-sortBy="createdat">
+                    @L["Tüm ürünleri gör"]
+                </a>
+            </li>
+        }
+    </ul>
+</div>

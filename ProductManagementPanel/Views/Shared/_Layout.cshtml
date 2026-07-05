@@ -1,0 +1,148 @@
+@using Microsoft.AspNetCore.Identity
+@using ProductManagementPanel.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var isAdmin = User.IsInRole(Roles.Admin);
+    var initial = (user?.FullName ?? user?.Email ?? "?").Substring(0, 1).ToUpper();
+    string Active(string controller) =>
+        string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), controller, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@L[ViewData["Title"]?.ToString() ?? ""] · @L["Ürün Yönetim Paneli"]</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23635bff'/%3E%3Cpath d='M16 7l7 4v10l-7 4-7-4V11z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <span class="logo"><i class="bi bi-box-seam-fill"></i></span>
+                <div>
+                    ProductPanel
+                    <div class="logo-sub">@L["Yönetim Paneli"]</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">@L["Genel"]</div>
+                <a class="nav-link @Active("Dashboard")" asp-controller="Dashboard" asp-action="Index">
+                    <i class="bi bi-grid-1x2-fill"></i> @L["Panel"]
+                </a>
+                <a class="nav-link @Active("Products")" asp-controller="Products" asp-action="Index">
+                    <i class="bi bi-box-seam"></i> @L["Ürünler"]
+                </a>
+                <a class="nav-link @Active("Categories")" asp-controller="Categories" asp-action="Index">
+                    <i class="bi bi-tags"></i> @L["Kategoriler"]
+                </a>
+                <a class="nav-link @Active("StockMovements")" asp-controller="StockMovements" asp-action="Index">
+                    <i class="bi bi-arrow-down-up"></i> @L["Stok Hareketleri"]
+                </a>
+                <a class="nav-link @Active("Suppliers")" asp-controller="Suppliers" asp-action="Index">
+                    <i class="bi bi-truck"></i> @L["Tedarikçiler"]
+                </a>
+                @if (isAdmin)
+                {
+                    <div class="nav-section">@L["Yönetim"]</div>
+                    <a class="nav-link @Active("Users")" asp-controller="Users" asp-action="Index">
+                        <i class="bi bi-people"></i> @L["Kullanıcılar"]
+                    </a>
+                    <a class="nav-link @Active("AuditLog")" asp-controller="AuditLog" asp-action="Index">
+                        <i class="bi bi-clock-history"></i> @L["Denetim Kayıtları"]
+                    </a>
+                }
+            </nav>
+
+            <div class="sidebar-foot">
+                <div class="user">
+                    <span class="avatar">@initial</span>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="name text-truncate">@(user?.FullName ?? user?.Email)</div>
+                        <div class="role">@(isAdmin ? L["Yönetici"] : L["Kullanıcı"])</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- Main -->
+        <div class="main">
+            <header class="topbar">
+                <button class="burger" id="burger"><i class="bi bi-list"></i></button>
+                <div class="flex-grow-1">
+                    <h1>@L[ViewData["Title"]?.ToString() ?? ""]</h1>
+                </div>
+                @if (user?.LastLoginAt is not null)
+                {
+                    <span class="text-muted small d-none d-md-inline">
+                        <i class="bi bi-clock me-1"></i>@L["Son giriş:"] @user.LastLoginAt.Value.ToLocalDateTime()
+                    </span>
+                }
+
+                <!-- Stock alerts bell -->
+                @await Component.InvokeAsync("StockAlerts")
+
+                <!-- Language switcher -->
+                <partial name="_LanguageSwitcher" />
+
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-decoration-none" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="avatar">@initial</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li class="px-2 py-1">
+                            <div class="fw-semibold">@(user?.FullName ?? user?.Email)</div>
+                            <div class="text-muted small">@user?.Email</div>
+                        </li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li>
+                            <a class="dropdown-item" asp-controller="Profile" asp-action="Index">
+                                <i class="bi bi-person-gear me-2"></i>@L["Profilim"]
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="bi bi-box-arrow-right me-2"></i>@L["Çıkış Yap"]
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </header>
+
+            <main class="content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner-border text-accent" role="status"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <partial name="_Notifications" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

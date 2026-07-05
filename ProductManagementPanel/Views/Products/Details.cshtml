@@ -1,0 +1,97 @@
+@model Product
+@{
+    ViewData["Title"] = "Ürün Detayı";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-box-seam"></i> @L[Model.Name]</h5>
+                <span class="badge bg-light text-dark border">@L[Model.Category]</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3 text-muted">@L["Açıklama"]</dt>
+                    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : L[Model.Description].Value)</dd>
+
+                    <dt class="col-sm-3 text-muted">@L["Fiyat"]</dt>
+                    <dd class="col-sm-9 fw-semibold">@Model.Price.ToTl()</dd>
+
+                    <dt class="col-sm-3 text-muted">@L["Stok"]</dt>
+                    <dd class="col-sm-9">@L["{0} adet", Model.StockQuantity]</dd>
+
+                    <dt class="col-sm-3 text-muted">@L["Tedarikçi"]</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.Supplier is not null)
+                        {
+                            <a asp-controller="Suppliers" asp-action="Edit" asp-route-id="@Model.Supplier.Id"><i class="bi bi-truck"></i> @Model.Supplier.Name</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-3 text-muted">@L["Oluşturulma"]</dt>
+                    <dd class="col-sm-9">@Model.CreatedAt.ToLocalDateTime() <span class="text-muted small">— @Model.CreatedBy</span></dd>
+
+                    @if (Model.UpdatedAt is not null)
+                    {
+                        <dt class="col-sm-3 text-muted">@L["Son güncelleme"]</dt>
+                        <dd class="col-sm-9">@Model.UpdatedAt.Value.ToLocalDateTime() <span class="text-muted small">— @Model.UpdatedBy</span></dd>
+                    }
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-sm"><i class="bi bi-pencil"></i> @L["Düzenle"]</a>
+                <a asp-controller="StockMovements" asp-action="Create" asp-route-productId="@Model.Id" class="btn btn-outline-success btn-sm"><i class="bi bi-arrow-down-up"></i> @L["Stok Hareketi Ekle"]</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> @L["Listeye dön"]</a>
+            </div>
+        </div>
+
+        @{
+            var movements = ViewBag.RecentMovements as List<StockMovement> ?? new List<StockMovement>();
+        }
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-white"><h6 class="mb-0"><i class="bi bi-clock-history"></i> @L["Son Stok Hareketleri"]</h6></div>
+            <div class="card-body p-0">
+                @if (!movements.Any())
+                {
+                    <div class="empty-state py-4"><i class="bi bi-arrow-down-up"></i><p class="text-muted mb-0">@L["Henüz stok hareketi yok"]</p></div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr><th class="text-center">@L["Hareket Türü"]</th><th class="text-end">@L["Miktar"]</th><th class="text-end">@L["Kalan Stok"]</th><th>@L["Not"]</th><th>@L["Zaman"]</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var m in movements)
+                                {
+                                    <tr>
+                                        <td class="text-center">
+                                            @if (m.Type == StockMovementType.In)
+                                            {
+                                                <span class="badge bg-success-subtle text-success">@L["Giriş"]</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger-subtle text-danger">@L["Çıkış"]</span>
+                                            }
+                                        </td>
+                                        <td class="text-end fw-semibold @(m.Type == StockMovementType.In ? "text-success" : "text-danger")">@(m.Type == StockMovementType.In ? "+" : "−")@m.Quantity</td>
+                                        <td class="text-end">@m.StockAfter</td>
+                                        <td class="text-muted small text-truncate" style="max-width:200px;">@m.Note</td>
+                                        <td class="text-muted small">@m.CreatedAt.ToLocalDateTime()</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

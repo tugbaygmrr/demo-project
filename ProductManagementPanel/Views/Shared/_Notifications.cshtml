@@ -1,0 +1,31 @@
+@* Renders TempData messages as SweetAlert2 toasts. Set TempData["Success"] /
+   TempData["Error"] / TempData["Info"] from any controller action. *@
+@{
+    var success = TempData["Success"] as string;
+    var error = TempData["Error"] as string;
+    var info = TempData["Info"] as string;
+}
+@if (success is not null || error is not null || info is not null)
+{
+    <script>
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3500,
+            timerProgressBar: true
+        });
+        @if (success is not null)
+        {
+            <text>Toast.fire({ icon: 'success', title: @Html.Raw(Json.Serialize(success)) });</text>
+        }
+        @if (error is not null)
+        {
+            <text>Toast.fire({ icon: 'error', title: @Html.Raw(Json.Serialize(error)) });</text>
+        }
+        @if (info is not null)
+        {
+            <text>Toast.fire({ icon: 'info', title: @Html.Raw(Json.Serialize(info)) });</text>
+        }
+    </script>
+}

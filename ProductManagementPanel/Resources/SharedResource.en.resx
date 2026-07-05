@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Chrome / menu -->
+  <data name="Ürün Yönetim Paneli"><value>Product Management Panel</value></data>
+  <data name="Yönetim Paneli"><value>Admin Panel</value></data>
+  <data name="Genel"><value>General</value></data>
+  <data name="Panel"><value>Dashboard</value></data>
+  <data name="Ürünler"><value>Products</value></data>
+  <data name="Kategoriler"><value>Categories</value></data>
+  <data name="Yönetim"><value>Administration</value></data>
+  <data name="Denetim Kayıtları"><value>Audit Logs</value></data>
+  <data name="Yönetici"><value>Administrator</value></data>
+  <data name="Kullanıcı"><value>User</value></data>
+  <data name="Son giriş:"><value>Last login:</value></data>
+  <data name="Çıkış Yap"><value>Sign out</value></data>
+  <data name="Dil"><value>Language</value></data>
+  <data name="Türkçe"><value>Turkish</value></data>
+  <data name="İngilizce"><value>English</value></data>
+
+  <!-- Auth branding -->
+  <data name="Makine kataloğunuzu tek panelden yönetin."><value>Manage your machinery catalog from a single panel.</value></data>
+  <data name="Ürünler, stok, kategoriler ve denetim kayıtları — hepsi hızlı, modern ve güvenli bir arayüzde."><value>Products, stock, categories and audit logs — all in a fast, modern and secure interface.</value></data>
+  <data name="Gerçek zamanlı stok ve kategori takibi"><value>Real-time stock and category tracking</value></data>
+  <data name="Grafiklerle zengin gösterge paneli"><value>A dashboard rich with charts</value></data>
+  <data name="Rol bazlı yetkilendirme ve denetim kaydı"><value>Role-based authorization and audit logging</value></data>
+
+  <!-- Login -->
+  <data name="Giriş Yap"><value>Sign In</value></data>
+  <data name="Tekrar hoş geldiniz"><value>Welcome back</value></data>
+  <data name="Ürünlerinizi yönetmek için giriş yapın."><value>Sign in to manage your products.</value></data>
+  <data name="E-posta"><value>Email</value></data>
+  <data name="Şifre"><value>Password</value></data>
+  <data name="Şifremi unuttum?"><value>Forgot password?</value></data>
+  <data name="Beni hatırla"><value>Remember me</value></data>
+  <data name="veya"><value>or</value></data>
+  <data name="Demo Yönetici Girişi"><value>Demo Admin Login</value></data>
+  <data name="Hesabınız yok mu?"><value>Don't have an account?</value></data>
+  <data name="Hesap oluşturun"><value>Create one</value></data>
+
+  <!-- Register -->
+  <data name="Hesap Oluştur"><value>Create Account</value></data>
+  <data name="Hesabınızı oluşturun"><value>Create your account</value></data>
+  <data name="Yalnızca birkaç saniye sürer."><value>It only takes a few seconds.</value></data>
+  <data name="Ad Soyad"><value>Full Name</value></data>
+  <data name="Şifre (Tekrar)"><value>Confirm Password</value></data>
+  <data name="En az 6 karakter"><value>At least 6 characters</value></data>
+  <data name="Zaten kayıtlı mısınız?"><value>Already registered?</value></data>
+  <data name="Giriş yapın"><value>Sign in</value></data>
+
+  <!-- Forgot / Reset -->
+  <data name="Şifremi Unuttum"><value>Forgot Password</value></data>
+  <data name="Girişe dön"><value>Back to sign in</value></data>
+  <data name="Şifrenizi mi unuttunuz?"><value>Forgot your password?</value></data>
+  <data name="E-posta adresinizi girin, size bir şifre sıfırlama bağlantısı oluşturalım."><value>Enter your email and we'll generate a password reset link for you.</value></data>
+  <data name="Sıfırlama Bağlantısı Oluştur"><value>Generate Reset Link</value></data>
+  <data name="Şifre Sıfırla"><value>Reset Password</value></data>
+  <data name="Yeni şifrenizi belirleyin"><value>Set your new password</value></data>
+  <data name="{0} için yeni bir şifre girin."><value>Enter a new password for {0}.</value></data>
+  <data name="Yeni Şifre"><value>New Password</value></data>
+  <data name="Yeni Şifre (Tekrar)"><value>Confirm New Password</value></data>
+  <data name="Şifreyi Güncelle"><value>Update Password</value></data>
+
+  <!-- Access denied -->
+  <data name="Erişim Reddedildi"><value>Access Denied</value></data>
+  <data name="Bu sayfayı görüntüleme yetkiniz yok. Bu alan yalnızca yöneticilere açıktır."><value>You don't have permission to view this page. This area is restricted to administrators.</value></data>
+  <data name="Panele Dön"><value>Back to Dashboard</value></data>
+
+  <!-- Dashboard -->
+  <data name="Toplam Ürün"><value>Total Products</value></data>
+  <data name="Kategori"><value>Category</value></data>
+  <data name="Toplam Stok"><value>Total Stock</value></data>
+  <data name="Envanter Değeri"><value>Inventory Value</value></data>
+  <data name="Kategoriye Göre Ürün Sayısı"><value>Product Count by Category</value></data>
+  <data name="Stok Dağılımı"><value>Stock Distribution</value></data>
+  <data name="Henüz veri yok"><value>No data yet</value></data>
+  <data name="Son Eklenenler"><value>Recently Added</value></data>
+  <data name="Tümünü gör"><value>View all</value></data>
+  <data name="Ad"><value>Name</value></data>
+  <data name="Fiyat"><value>Price</value></data>
+  <data name="Stok"><value>Stock</value></data>
+  <data name="Eklenme"><value>Added</value></data>
+  <data name="Henüz ürün yok"><value>No products yet</value></data>
+  <data name="Düşük Stoklu Ürünler"><value>Low Stock Products</value></data>
+  <data name="{0} adet altı"><value>Under {0} units</value></data>
+  <data name="{0} adet"><value>{0} units</value></data>
+  <data name="Stokta yok"><value>Out of stock</value></data>
+  <data name="Tüm ürünlerin stoğu yeterli"><value>All products are sufficiently stocked</value></data>
+
+  <!-- Products list -->
+  <data name="{0} ürün bulundu"><value>{0} product(s) found</value></data>
+  <data name="CSV İndir"><value>Export CSV</value></data>
+  <data name="Ürün Ekle"><value>Add Product</value></data>
+  <data name="Arama"><value>Search</value></data>
+  <data name="Ada veya açıklamaya göre ara..."><value>Search by name or description...</value></data>
+  <data name="Tüm kategoriler"><value>All categories</value></data>
+  <data name="Sayfa başına"><value>Per page</value></data>
+  <data name="Uygula"><value>Apply</value></data>
+  <data name="Ürün bulunamadı"><value>No products found</value></data>
+  <data name="Filtreleri değiştirmeyi deneyin veya ilk ürününüzü ekleyin."><value>Try adjusting your filters, or add your first product.</value></data>
+  <data name="İşlemler"><value>Actions</value></data>
+  <data name="Stokta ürün yok"><value>No stock available</value></data>
+  <data name="Düşük stok (20 adetin altında)"><value>Low stock (under 20 units)</value></data>
+  <data name="{0} adet · Az"><value>{0} units · Low</value></data>
+  <data name="Yeterli stok"><value>Sufficient stock</value></data>
+  <data name="Detay"><value>Details</value></data>
+  <data name="Düzenle"><value>Edit</value></data>
+  <data name="Sil"><value>Delete</value></data>
+  <data name="Sayfa {0} / {1}"><value>Page {0} / {1}</value></data>
+  <data name="Ürün silinsin mi?"><value>Delete product?</value></data>
+  <data name="kataloğunuzdan kaldırılacak."><value>will be removed from your catalog.</value></data>
+  <data name="Evet, sil"><value>Yes, delete</value></data>
+  <data name="Vazgeç"><value>Cancel</value></data>
+
+  <!-- Product form -->
+  <data name="örn. Kablosuz Mouse"><value>e.g. Wireless Mouse</value></data>
+  <data name="-- Seçin --"><value>-- Select --</value></data>
+  <data name="Henüz kategori tanımlı değil."><value>No categories defined yet.</value></data>
+  <data name="Kategori ekleyin"><value>Add a category</value></data>
+  <data name="İsteğe bağlı detaylar..."><value>Optional details...</value></data>
+  <data name="Değişiklikleri Kaydet"><value>Save Changes</value></data>
+  <data name="Ürünü Oluştur"><value>Create Product</value></data>
+  <data name="Yeni Ürün"><value>New Product</value></data>
+  <data name="Ürünü Düzenle"><value>Edit Product</value></data>
+  <data name="Ürün Detayı"><value>Product Details</value></data>
+  <data name="Oluşturulma"><value>Created</value></data>
+  <data name="Son güncelleme"><value>Last updated</value></data>
+  <data name="Listeye dön"><value>Back to list</value></data>
+
+  <!-- Product model (labels + validation) -->
+  <data name="Ürün Adı"><value>Product Name</value></data>
+  <data name="Açıklama"><value>Description</value></data>
+  <data name="Stok Miktarı"><value>Stock Quantity</value></data>
+  <data name="Lütfen bir ürün adı girin."><value>Please enter a product name.</value></data>
+  <data name="Ad 2 ile 150 karakter arasında olmalıdır."><value>Name must be between 2 and 150 characters.</value></data>
+  <data name="Açıklama en fazla 1000 karakter olabilir."><value>Description cannot exceed 1000 characters.</value></data>
+  <data name="Lütfen bir fiyat girin."><value>Please enter a price.</value></data>
+  <data name="Fiyat 0'dan büyük olmalıdır."><value>Price must be greater than 0.</value></data>
+  <data name="Lütfen stok miktarını girin."><value>Please enter a stock quantity.</value></data>
+  <data name="Stok negatif olamaz."><value>Stock cannot be negative.</value></data>
+  <data name="Lütfen bir kategori seçin."><value>Please choose a category.</value></data>
+
+  <!-- Categories -->
+  <data name="{0} kategori tanımlı"><value>{0} categories defined</value></data>
+  <data name="Kategori Ekle"><value>Add Category</value></data>
+  <data name="Henüz kategori yok"><value>No categories yet</value></data>
+  <data name="Ürünlerde kullanılacak ilk kategoriyi ekleyin."><value>Add the first category to use in products.</value></data>
+  <data name="Ürün Sayısı"><value>Product Count</value></data>
+  <data name="{0} ürün"><value>{0} products</value></data>
+  <data name="Kategori silinsin mi?"><value>Delete category?</value></data>
+  <data name="kaldırılacak."><value>will be removed.</value></data>
+  <data name="Bu kategoride"><value>This category has</value></data>
+  <data name="ürün var. Ürünler silinmez, ancak kategori listelerden kalkar."><value>products. Products won't be deleted, but the category is removed from lists.</value></data>
+  <data name="örn. Hidrolik Sistemler"><value>e.g. Hydraulic Systems</value></data>
+  <data name="İsteğe bağlı kısa açıklama..."><value>Optional short description...</value></data>
+  <data name="Kategori Oluştur"><value>Create Category</value></data>
+  <data name="Yeni Kategori"><value>New Category</value></data>
+  <data name="Kategoriyi Düzenle"><value>Edit Category</value></data>
+  <data name="Kategori Adı"><value>Category Name</value></data>
+  <data name="Lütfen bir kategori adı girin."><value>Please enter a category name.</value></data>
+  <data name="Ad 2 ile 100 karakter arasında olmalıdır."><value>Name must be between 2 and 100 characters.</value></data>
+  <data name="Açıklama en fazla 300 karakter olabilir."><value>Description cannot exceed 300 characters.</value></data>
+
+  <!-- Account model validation -->
+  <data name="Lütfen adınızı girin."><value>Please enter your name.</value></data>
+  <data name="Lütfen e-posta adresinizi girin."><value>Please enter your email address.</value></data>
+  <data name="Geçerli bir e-posta adresi girin."><value>Enter a valid email address.</value></data>
+  <data name="Lütfen bir şifre girin."><value>Please enter a password.</value></data>
+  <data name="Şifre en az 6 karakter olmalıdır."><value>Password must be at least 6 characters.</value></data>
+  <data name="Şifreler eşleşmiyor."><value>Passwords do not match.</value></data>
+  <data name="Lütfen şifrenizi girin."><value>Please enter your password.</value></data>
+  <data name="Lütfen yeni bir şifre girin."><value>Please enter a new password.</value></data>
+
+  <!-- Audit log -->
+  <data name="İşleme göre filtrele"><value>Filter by action</value></data>
+  <data name="Tüm işlemler"><value>All actions</value></data>
+  <data name="Filtrele"><value>Filter</value></data>
+  <data name="Denetim kaydı yok"><value>No audit entries</value></data>
+  <data name="Kullanıcılar işlem yaptıkça kayıtlar burada görünecek."><value>Entries will appear here as users take actions.</value></data>
+  <data name="İşlem"><value>Action</value></data>
+  <data name="Varlık"><value>Entity</value></data>
+  <data name="Zaman"><value>Time</value></data>
+  <data name="Ürün Eklendi"><value>Product Created</value></data>
+  <data name="Ürün Güncellendi"><value>Product Updated</value></data>
+  <data name="Ürün Silindi"><value>Product Deleted</value></data>
+  <data name="Kullanıcı Girişi"><value>User Login</value></data>
+  <data name="Kullanıcı Çıkışı"><value>User Logout</value></data>
+  <data name="Kategori Eklendi"><value>Category Created</value></data>
+  <data name="Kategori Güncellendi"><value>Category Updated</value></data>
+  <data name="Kategori Silindi"><value>Category Deleted</value></data>
+
+  <!-- Error page -->
+  <data name="İstek No:"><value>Request ID:</value></data>
+  <data name="Ana sayfaya dön"><value>Back to home</value></data>
+  <data name="Aradığınız sayfa bulunamadı."><value>The page you are looking for was not found.</value></data>
+  <data name="İsteğiniz işlenirken bir hata oluştu."><value>An error occurred while processing your request.</value></data>
+
+  <!-- Controller messages -->
+  <data name="&quot;{0}&quot; ürünü oluşturuldu."><value>Product "{0}" was created.</value></data>
+  <data name="&quot;{0}&quot; ürünü güncellendi."><value>Product "{0}" was updated.</value></data>
+  <data name="Ürün silindi."><value>Product deleted.</value></data>
+  <data name="Ürün bulunamadı."><value>Product not found.</value></data>
+  <data name="&quot;{0}&quot; kategorisi oluşturuldu."><value>Category "{0}" was created.</value></data>
+  <data name="&quot;{0}&quot; kategorisi güncellendi."><value>Category "{0}" was updated.</value></data>
+  <data name="Kategori silindi."><value>Category deleted.</value></data>
+  <data name="Kategori bulunamadı."><value>Category not found.</value></data>
+  <data name="Bu kategori adı zaten mevcut."><value>This category name already exists.</value></data>
+  <data name="Hoş geldiniz! Hesabınız oluşturuldu."><value>Welcome! Your account has been created.</value></data>
+  <data name="Başarıyla giriş yaptınız."><value>Signed in successfully.</value></data>
+  <data name="Çok sayıda hatalı deneme nedeniyle hesap kilitlendi. Lütfen daha sonra tekrar deneyin."><value>Account locked due to multiple failed attempts. Please try again later.</value></data>
+  <data name="E-posta veya şifre hatalı."><value>Invalid email or password.</value></data>
+  <data name="Çıkış yapıldı."><value>You have been signed out.</value></data>
+  <data name="Demo hesabı bulunamadı."><value>Demo account not found.</value></data>
+  <data name="Demo yönetici olarak giriş yapıldı."><value>Signed in as demo administrator.</value></data>
+  <data name="Demo modu: e-posta gönderimi yapılandırılmadığı için sıfırlama ekranına yönlendirildiniz."><value>Demo mode: since email sending isn't configured, you were redirected to the reset screen.</value></data>
+  <data name="Bu e-posta kayıtlıysa bir şifre sıfırlama bağlantısı oluşturuldu."><value>If this email is registered, a password reset link has been generated.</value></data>
+  <data name="Geçersiz veya süresi dolmuş sıfırlama isteği."><value>Invalid or expired reset request.</value></data>
+  <data name="Geçersiz sıfırlama bağlantısı."><value>Invalid reset link.</value></data>
+  <data name="Şifreniz güncellendi. Giriş yapabilirsiniz."><value>Your password has been updated. You can sign in.</value></data>
+  <data name="Şifreniz başarıyla güncellendi. Yeni şifrenizle giriş yapabilirsiniz."><value>Your password has been updated successfully. You can sign in with your new password.</value></data>
+
+  <!-- Category names (data) -->
+  <data name="CNC Tezgahları"><value>CNC Machines</value></data>
+  <data name="Torna Tezgahları"><value>Lathes</value></data>
+  <data name="Freze Tezgahları"><value>Milling Machines</value></data>
+  <data name="Kaynak Makineleri"><value>Welding Machines</value></data>
+  <data name="Hidrolik Sistemler"><value>Hydraulic Systems</value></data>
+  <data name="Pnömatik Sistemler"><value>Pneumatic Systems</value></data>
+  <data name="Kompresörler"><value>Compressors</value></data>
+  <data name="Jeneratörler"><value>Generators</value></data>
+  <data name="Kesici Takımlar"><value>Cutting Tools</value></data>
+  <data name="Ölçüm Cihazları"><value>Measuring Instruments</value></data>
+  <data name="Yedek Parça"><value>Spare Parts</value></data>
+
+  <!-- Category descriptions (data) -->
+  <data name="Bilgisayar kontrollü işleme merkezleri"><value>Computer-controlled machining centers</value></data>
+  <data name="Manuel ve CNC torna tezgahları"><value>Manual and CNC lathes</value></data>
+  <data name="Üniversal ve CNC freze tezgahları"><value>Universal and CNC milling machines</value></data>
+  <data name="MIG/MAG, TIG ve plazma kaynak/kesme"><value>MIG/MAG, TIG and plasma welding/cutting</value></data>
+  <data name="Güç üniteleri, presler ve silindirler"><value>Power units, presses and cylinders</value></data>
+  <data name="Silindirler ve hava hazırlama üniteleri"><value>Cylinders and air preparation units</value></data>
+  <data name="Vidalı ve pistonlu hava kompresörleri"><value>Screw and piston air compressors</value></data>
+  <data name="Dizel ve endüstriyel jeneratörler"><value>Diesel and industrial generators</value></data>
+  <data name="Freze çakısı, matkap ve torna kalemleri"><value>End mills, drills and turning tools</value></data>
+  <data name="Kumpas, mikrometre ve lazer ölçüm"><value>Calipers, micrometers and laser measurement</value></data>
+  <data name="Rulman, motor, redüktör ve sarf malzeme"><value>Bearings, motors, gearboxes and consumables</value></data>
+
+  <!-- Product names (data) -->
+  <data name="CNC Dik İşleme Merkezi VMC-850"><value>CNC Vertical Machining Center VMC-850</value></data>
+  <data name="CNC Yatay İşleme Merkezi HMC-630"><value>CNC Horizontal Machining Center HMC-630</value></data>
+  <data name="Üniversal Torna Tezgahı TUR-560"><value>Universal Lathe TUR-560</value></data>
+  <data name="CNC Torna Tezgahı SLT-400"><value>CNC Lathe SLT-400</value></data>
+  <data name="CNC Freze Tezgahı FRZ-1000"><value>CNC Milling Machine FRZ-1000</value></data>
+  <data name="Üniversal Freze Tezgahı UF-320"><value>Universal Milling Machine UF-320</value></data>
+  <data name="MIG/MAG Kaynak Makinesi 400A"><value>MIG/MAG Welding Machine 400A</value></data>
+  <data name="TIG Kaynak Makinesi 300A AC/DC"><value>TIG Welding Machine 300A AC/DC</value></data>
+  <data name="Plazma Kesme Makinesi 120A"><value>Plasma Cutting Machine 120A</value></data>
+  <data name="Hidrolik Güç Ünitesi 30 kW"><value>Hydraulic Power Unit 30 kW</value></data>
+  <data name="Hidrolik Pres 100 Ton"><value>Hydraulic Press 100 Ton</value></data>
+  <data name="Hidrolik Silindir 80x400 mm"><value>Hydraulic Cylinder 80x400 mm</value></data>
+  <data name="Pnömatik Silindir ISO 63x200"><value>Pneumatic Cylinder ISO 63x200</value></data>
+  <data name="Şartlandırıcı Ünitesi (FRL) 1/2&quot;"><value>Air Preparation Unit (FRL) 1/2"</value></data>
+  <data name="Vidalı Hava Kompresörü 15 HP"><value>Screw Air Compressor 15 HP</value></data>
+  <data name="Pistonlu Kompresör 5.5 HP 200L"><value>Piston Compressor 5.5 HP 200L</value></data>
+  <data name="Dizel Jeneratör 100 kVA"><value>Diesel Generator 100 kVA</value></data>
+  <data name="Dizel Jeneratör 250 kVA"><value>Diesel Generator 250 kVA</value></data>
+  <data name="Karbür Freze Çakısı Seti (10 parça)"><value>Carbide End Mill Set (10 pcs)</value></data>
+  <data name="Torna Kalemi Seti (12 parça)"><value>Turning Tool Set (12 pcs)</value></data>
+  <data name="HSS Matkap Ucu Seti 1-13 mm"><value>HSS Drill Bit Set 1-13 mm</value></data>
+  <data name="Dijital Kumpas 150 mm"><value>Digital Caliper 150 mm</value></data>
+  <data name="Mikrometre Seti 0-100 mm"><value>Micrometer Set 0-100 mm</value></data>
+  <data name="Lazer Mesafe Ölçer 100 m"><value>Laser Distance Meter 100 m</value></data>
+  <data name="Rulman Seti SKF 6205 (kutu)"><value>Bearing Set SKF 6205 (box)</value></data>
+  <data name="Servo Motor 2 kW"><value>Servo Motor 2 kW</value></data>
+  <data name="Redüktör 1:20 Flanşlı"><value>Gearbox 1:20 Flanged</value></data>
+  <data name="Endüstriyel Rulman FAG 6308"><value>Industrial Bearing FAG 6308</value></data>
+
+  <!-- Product descriptions (data) -->
+  <data name="3 eksen, 850x500x500 mm çalışma alanı, 12.000 dev/dk"><value>3-axis, 850x500x500 mm work area, 12,000 rpm</value></data>
+  <data name="Paletli sistem, 630x630 tabla, yüksek tork"><value>Pallet system, 630x630 table, high torque</value></data>
+  <data name="560 mm ayna, 1500 mm punta mesafesi"><value>560 mm chuck, 1500 mm center distance</value></data>
+  <data name="8 istasyonlu taret, 400 mm ayna, canlı takım"><value>8-station turret, 400 mm chuck, live tooling</value></data>
+  <data name="Otomatik takım değiştirici, Fanuc kontrol"><value>Automatic tool changer, Fanuc control</value></data>
+  <data name="Manuel, dijital eksen göstergesi"><value>Manual, digital axis display</value></data>
+  <data name="Su soğutmalı, dijital gösterge"><value>Water-cooled, digital display</value></data>
+  <data name="Alüminyum kaynağı için AC/DC, darbe modu"><value>AC/DC for aluminum welding, pulse mode</value></data>
+  <data name="40 mm kesme kapasitesi, CNC uyumlu"><value>40 mm cutting capacity, CNC compatible</value></data>
+  <data name="250 bar, 60 L/dk debi"><value>250 bar, 60 L/min flow</value></data>
+  <data name="C tipi gövde, PLC kontrollü"><value>C-frame body, PLC controlled</value></data>
+  <data name="Çift etkili, 250 bar"><value>Double-acting, 250 bar</value></data>
+  <data name="Çift etkili, manyetik pistonlu"><value>Double-acting, magnetic piston</value></data>
+  <data name="Filtre + regülatör + yağlayıcı"><value>Filter + regulator + lubricator</value></data>
+  <data name="10 bar, 1800 L/dk, sessiz kabin"><value>10 bar, 1800 L/min, silent cabinet</value></data>
+  <data name="Çift kademeli, 200 litre tank"><value>Two-stage, 200 liter tank</value></data>
+  <data name="Otomatik transfer panolu, kabinli"><value>With automatic transfer panel, canopy</value></data>
+  <data name="Endüstriyel tesis için, susturuculu"><value>For industrial facilities, silenced</value></data>
+  <data name="TiAlN kaplama, 4-16 mm"><value>TiAlN coated, 4-16 mm</value></data>
+  <data name="Değiştirilebilir uçlu, sağ/sol"><value>Indexable insert, right/left</value></data>
+  <data name="25 parça, metal kutulu"><value>25 pieces, metal case</value></data>
+  <data name="0,01 mm hassasiyet, IP54"><value>0.01 mm precision, IP54</value></data>
+  <data name="4 parça, sertifikalı"><value>4 pieces, certified</value></data>
+  <data name="±1,5 mm hassasiyet, Bluetooth"><value>±1.5 mm precision, Bluetooth</value></data>
+  <data name="Endüstriyel rulman, 25x52x15 mm"><value>Industrial bearing, 25x52x15 mm</value></data>
+  <data name="AC servo, enkoderli, fren opsiyonlu"><value>AC servo, with encoder, brake optional</value></data>
+  <data name="Helisel dişli, döküm gövde"><value>Helical gear, cast body</value></data>
+  <data name="40x90x23 mm, yüksek devir"><value>40x90x23 mm, high speed</value></data>
+
+  <!-- User management -->
+  <data name="Kullanıcılar"><value>Users</value></data>
+  <data name="Kullanıcıyı Düzenle"><value>Edit User</value></data>
+  <data name="{0} kullanıcı"><value>{0} user(s)</value></data>
+  <data name="Roller"><value>Roles</value></data>
+  <data name="Durum"><value>Status</value></data>
+  <data name="Son Giriş"><value>Last Login</value></data>
+  <data name="siz"><value>you</value></data>
+  <data name="Aktif"><value>Active</value></data>
+  <data name="Pasif"><value>Passive</value></data>
+  <data name="Kullanıcı silinsin mi?"><value>Delete user?</value></data>
+  <data name="kalıcı olarak silinecek."><value>will be permanently deleted.</value></data>
+  <data name="Hesap Durumu"><value>Account Status</value></data>
+  <data name="Aktif hesap"><value>Active account</value></data>
+  <data name="Pasif hesaplar giriş yapamaz."><value>Passive accounts cannot sign in.</value></data>
+  <data name="Bu sizin hesabınız — kendi yönetici rolünüzü kaldıramaz veya hesabınızı pasifleştiremezsiniz."><value>This is your account — you can't remove your own administrator role or deactivate your account.</value></data>
+  <data name="Kullanıcı güncellendi."><value>User updated.</value></data>
+  <data name="Kullanıcı silindi."><value>User deleted.</value></data>
+  <data name="Kullanıcı bulunamadı."><value>User not found.</value></data>
+  <data name="Kullanıcı silinemedi."><value>User could not be deleted.</value></data>
+  <data name="Kendi yönetici rolünüzü kaldıramazsınız."><value>You can't remove your own administrator role.</value></data>
+  <data name="Kendi hesabınızı pasifleştiremezsiniz."><value>You can't deactivate your own account.</value></data>
+  <data name="Kendi hesabınızı silemezsiniz."><value>You can't delete your own account.</value></data>
+  <data name="Sistemde en az bir yönetici kalmalıdır."><value>At least one administrator must remain in the system.</value></data>
+  <data name="Kullanıcı Güncellendi"><value>User Updated</value></data>
+  <data name="Kullanıcı Silindi"><value>User Deleted</value></data>
+
+  <!-- Stock movements -->
+  <data name="Stok Hareketleri"><value>Stock Movements</value></data>
+  <data name="Stok Hareketi Ekle"><value>Add Stock Movement</value></data>
+  <data name="Yeni Stok Hareketi"><value>New Stock Movement</value></data>
+  <data name="Son Stok Hareketleri"><value>Recent Stock Movements</value></data>
+  <data name="Toplam {0} hareket"><value>{0} movement(s) total</value></data>
+  <data name="Henüz stok hareketi yok"><value>No stock movements yet</value></data>
+  <data name="İlk giriş/çıkış hareketini ekleyin."><value>Add the first in/out movement.</value></data>
+  <data name="Hareket Türü"><value>Movement Type</value></data>
+  <data name="Giriş"><value>Stock In</value></data>
+  <data name="Çıkış"><value>Stock Out</value></data>
+  <data name="Miktar"><value>Quantity</value></data>
+  <data name="Kalan Stok"><value>Remaining Stock</value></data>
+  <data name="Not"><value>Note</value></data>
+  <data name="Ürün"><value>Product</value></data>
+  <data name="Mevcut stok"><value>Current stock</value></data>
+  <data name="örn. tedarikçiden gelen sevkiyat"><value>e.g. incoming shipment from supplier</value></data>
+  <data name="Kaydet"><value>Save</value></data>
+  <data name="Stok hareketi kaydedildi."><value>Stock movement recorded.</value></data>
+  <data name="Çıkış miktarı mevcut stoktan fazla olamaz."><value>The out quantity cannot exceed the current stock.</value></data>
+  <data name="Miktar 0'dan büyük olmalıdır."><value>Quantity must be greater than 0.</value></data>
+  <data name="Lütfen bir ürün seçin."><value>Please select a product.</value></data>
+  <data name="Lütfen bir miktar girin."><value>Please enter a quantity.</value></data>
+  <data name="Stok Girişi"><value>Stock In</value></data>
+  <data name="Stok Çıkışı"><value>Stock Out</value></data>
+
+  <!-- Profile -->
+  <data name="Profilim"><value>My Profile</value></data>
+  <data name="Profil Bilgileri"><value>Profile Information</value></data>
+  <data name="Şifre Değiştir"><value>Change Password</value></data>
+  <data name="E-posta değiştirilemez."><value>Email cannot be changed.</value></data>
+  <data name="Mevcut Şifre"><value>Current Password</value></data>
+  <data name="Lütfen mevcut şifrenizi girin."><value>Please enter your current password.</value></data>
+  <data name="Profiliniz güncellendi."><value>Your profile has been updated.</value></data>
+  <data name="Şifreniz güncellendi."><value>Your password has been updated.</value></data>
+
+  <!-- Stock alerts -->
+  <data name="Stok Uyarıları"><value>Stock Alerts</value></data>
+  <data name="+{0} tane daha"><value>+{0} more</value></data>
+  <data name="Tüm ürünleri gör"><value>View all products</value></data>
+
+  <!-- Excel import/export -->
+  <data name="Excel'den İçe Aktar"><value>Import from Excel</value></data>
+  <data name="Excel'den Ürün İçe Aktar"><value>Import Products from Excel</value></data>
+  <data name="İçe Aktar"><value>Import</value></data>
+  <data name="Excel İndir"><value>Export Excel</value></data>
+  <data name=".xlsx dosyası yükleyin. Sütun sırası: Ad, Açıklama, Fiyat, Stok, Kategori. İlk satır başlık kabul edilir. Tanımlı olmayan kategoriler otomatik oluşturulur."><value>Upload an .xlsx file. Column order: Name, Description, Price, Stock, Category. The first row is treated as the header. Categories that aren't defined yet are created automatically.</value></data>
+  <data name="Boş şablon indir"><value>Download blank template</value></data>
+  <data name="{0} ürün başarıyla içe aktarıldı."><value>{0} products imported successfully.</value></data>
+  <data name="{0} ürün içe aktarıldı."><value>{0} products imported.</value></data>
+  <data name="{0} satır atlandı:"><value>{0} rows skipped:</value></data>
+  <data name="Satır"><value>Row</value></data>
+  <data name="Lütfen bir Excel dosyası seçin."><value>Please select an Excel file.</value></data>
+  <data name="Yalnızca .xlsx dosyaları desteklenir."><value>Only .xlsx files are supported.</value></data>
+  <data name="Dosya okunamadı. Geçerli bir Excel dosyası mı?"><value>The file could not be read. Is it a valid Excel file?</value></data>
+
+  <!-- Suppliers -->
+  <data name="Tedarikçiler"><value>Suppliers</value></data>
+  <data name="Tedarikçi"><value>Supplier</value></data>
+  <data name="Tedarikçi Ekle"><value>Add Supplier</value></data>
+  <data name="Yeni Tedarikçi"><value>New Supplier</value></data>
+  <data name="Tedarikçiyi Düzenle"><value>Edit Supplier</value></data>
+  <data name="Tedarikçi Oluştur"><value>Create Supplier</value></data>
+  <data name="{0} tedarikçi"><value>{0} supplier(s)</value></data>
+  <data name="Henüz tedarikçi yok"><value>No suppliers yet</value></data>
+  <data name="İlk tedarikçinizi ekleyin."><value>Add your first supplier.</value></data>
+  <data name="Yetkili Kişi"><value>Contact Person</value></data>
+  <data name="İletişim"><value>Contact</value></data>
+  <data name="Tedarikçi Adı"><value>Supplier Name</value></data>
+  <data name="Telefon"><value>Phone</value></data>
+  <data name="Adres"><value>Address</value></data>
+  <data name="Lütfen tedarikçi adını girin."><value>Please enter the supplier name.</value></data>
+  <data name="örn. Anadolu Makine A.Ş."><value>e.g. Anadolu Machinery Inc.</value></data>
+  <data name="Tedarikçi silinsin mi?"><value>Delete supplier?</value></data>
+  <data name="kaldırılacak. Ürünler silinmez, tedarikçi bağlantısı kalkar."><value>will be removed. Products won't be deleted; the supplier link is cleared.</value></data>
+  <data name="-- Tedarikçi yok --"><value>-- No supplier --</value></data>
+  <data name="Henüz tedarikçi tanımlı değil."><value>No suppliers defined yet.</value></data>
+  <data name="Tedarikçi ekleyin"><value>Add a supplier</value></data>
+  <data name="Tedarikçi Eklendi"><value>Supplier Created</value></data>
+  <data name="Tedarikçi Güncellendi"><value>Supplier Updated</value></data>
+  <data name="Tedarikçi Silindi"><value>Supplier Deleted</value></data>
+  <data name="Tedarikçi silindi."><value>Supplier deleted.</value></data>
+  <data name="Tedarikçi bulunamadı."><value>Supplier not found.</value></data>
+  <data name="&quot;{0}&quot; tedarikçisi oluşturuldu."><value>Supplier "{0}" was created.</value></data>
+  <data name="&quot;{0}&quot; tedarikçisi güncellendi."><value>Supplier "{0}" was updated.</value></data>
+</root>

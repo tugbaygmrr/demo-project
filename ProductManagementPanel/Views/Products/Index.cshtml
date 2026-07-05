@@ -1,0 +1,234 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Ürünler";
+    var p = Model.Products;
+
+    // Arama/filtre/sıralama/sayfalama durumunu bağlantılar arasında korumak için
+    // route değerlerini üretir. asp-all-route-data'nın beklediği Dictionary<string,string> döner.
+    Dictionary<string, string> Rv(int page, string? sortBy = null, string? sortDir = null) => new()
+    {
+        ["search"] = Model.Search ?? string.Empty,
+        ["category"] = Model.Category ?? string.Empty,
+        ["sortBy"] = sortBy ?? Model.SortBy,
+        ["sortDir"] = sortDir ?? Model.SortDir,
+        ["pageSize"] = Model.PageSize.ToString(),
+        ["page"] = page.ToString()
+    };
+
+    // Razor tag-helper öznitelikleri iç içe çift tırnak içeremediği için burada hesaplanır.
+    var nameSort = Rv(1, "name", Model.NextDir("name"));
+    var priceSort = Rv(1, "price", Model.NextDir("price"));
+    var createdSort = Rv(1, "createdat", Model.NextDir("createdat"));
+}
+
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <div class="text-muted small">@L["{0} ürün bulundu", p.TotalCount]</div>
+    <div class="d-flex gap-2">
+        <a asp-action="Import" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-upload"></i> @L["İçe Aktar"]
+        </a>
+        <a asp-action="ExportExcel"
+           asp-route-search="@Model.Search"
+           asp-route-category="@Model.Category"
+           class="btn btn-outline-secondary btn-sm" download>
+            <i class="bi bi-file-earmark-excel"></i> @L["Excel İndir"]
+        </a>
+        <a asp-action="Export"
+           asp-route-search="@Model.Search"
+           asp-route-category="@Model.Category"
+           class="btn btn-outline-secondary btn-sm" download>
+            <i class="bi bi-filetype-csv"></i> @L["CSV İndir"]
+        </a>
+        <a asp-action="Create" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg"></i> @L["Ürün Ekle"]
+        </a>
+    </div>
+</div>
+
+<!-- Arama + filtre çubuğu -->
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small text-muted mb-1">@L["Arama"]</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="search" value="@Model.Search" class="form-control"
+                           placeholder="@L["Ada veya açıklamaya göre ara..."]" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">@L["Kategori"]</label>
+                <select name="category" class="form-select" onchange="this.form.submit()">
+                    <option value="">@L["Tüm kategoriler"]</option>
+                    @foreach (var c in Model.Categories)
+                    {
+                        <option value="@c" selected="@(c == Model.Category)">@L[c]</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted mb-1">@L["Sayfa başına"]</label>
+                <select name="pageSize" class="form-select" onchange="this.form.submit()">
+                    @foreach (var size in new[] { 8, 16, 24 })
+                    {
+                        <option value="@size" selected="@(size == Model.PageSize)">@size</option>
+                    }
+                </select>
+            </div>
+            <input type="hidden" name="sortBy" value="@Model.SortBy" />
+            <input type="hidden" name="sortDir" value="@Model.SortDir" />
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i> @L["Uygula"]</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        @if (p.TotalCount == 0)
+        {
+            <!-- Boş durum -->
+            <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <h5>@L["Ürün bulunamadı"]</h5>
+                <p class="text-muted">@L["Filtreleri değiştirmeyi deneyin veya ilk ürününüzü ekleyin."]</p>
+                <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> @L["Ürün Ekle"]</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>
+                                <a class="sort-link" asp-action="Index" asp-all-route-data="nameSort">
+                                    @L["Ad"] <i class="bi @Model.SortIcon("name")"></i>
+                                </a>
+                            </th>
+                            <th>@L["Kategori"]</th>
+                            <th>@L["Tedarikçi"]</th>
+                            <th class="text-end">
+                                <a class="sort-link" asp-action="Index" asp-all-route-data="priceSort">
+                                    @L["Fiyat"] <i class="bi @Model.SortIcon("price")"></i>
+                                </a>
+                            </th>
+                            <th class="text-center">@L["Stok"]</th>
+                            <th>
+                                <a class="sort-link" asp-action="Index" asp-all-route-data="createdSort">
+                                    @L["Eklenme"] <i class="bi @Model.SortIcon("createdat")"></i>
+                                </a>
+                            </th>
+                            <th class="text-end">@L["İşlemler"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in p.Items)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">@L[product.Name]</div>
+                                    <div class="text-muted small text-truncate" style="max-width:280px;">@L[product.Description ?? ""]</div>
+                                </td>
+                                <td><span class="badge bg-light text-dark border">@L[product.Category]</span></td>
+                                <td class="small">
+                                    @if (product.Supplier is not null)
+                                    {
+                                        <span class="text-muted"><i class="bi bi-truck"></i> @product.Supplier.Name</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                </td>
+                                <td class="text-end">@product.Price.ToTl()</td>
+                                <td class="text-center">
+                                    @if (product.StockQuantity == 0)
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger" title="@L["Stokta ürün yok"]">@L["Stokta yok"]</span>
+                                    }
+                                    else if (product.StockQuantity < 20)
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning-emphasis" title="@L["Düşük stok (20 adetin altında)"]">@L["{0} adet · Az", product.StockQuantity]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success-subtle text-success" title="@L["Yeterli stok"]">@L["{0} adet", product.StockQuantity]</span>
+                                    }
+                                </td>
+                                <td class="text-muted small">@product.CreatedAt.ToLocalDate()</td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm">
+                                        <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-outline-secondary" title="@L["Detay"]"><i class="bi bi-eye"></i></a>
+                                        <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-outline-primary" title="@L["Düzenle"]"><i class="bi bi-pencil"></i></a>
+                                        <button type="button" class="btn btn-outline-danger js-delete"
+                                                data-id="@product.Id" data-name="@L[product.Name]" title="@L["Sil"]">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    @if (p.TotalPages > 1)
+    {
+        <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="text-muted small">@L["Sayfa {0} / {1}", p.PageIndex, p.TotalPages]</span>
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item @(p.HasPrevious ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-all-route-data="Rv(p.PageIndex - 1)">&laquo;</a>
+                    </li>
+                    @for (int i = 1; i <= p.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == p.PageIndex ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-all-route-data="Rv(i)">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(p.HasNext ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-all-route-data="Rv(p.PageIndex + 1)">&raquo;</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    }
+</div>
+
+<!-- SweetAlert onayından sonra gönderilen gizli silme formu -->
+<form id="deleteForm" method="post" asp-action="Delete" class="d-none">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" id="deleteId" />
+</form>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.js-delete').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.dataset.id;
+                const name = btn.dataset.name;
+                Swal.fire({
+                    title: '@L["Ürün silinsin mi?"]',
+                    html: `<strong>${name}</strong> @L["kataloğunuzdan kaldırılacak."]`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    confirmButtonText: '<i class="bi bi-trash"></i> @L["Evet, sil"]',
+                    cancelButtonText: '@L["Vazgeç"]'
+                }).then(result => {
+                    if (result.isConfirmed) {
+                        document.getElementById('deleteId').value = id;
+                        window.showLoading();
+                        document.getElementById('deleteForm').submit();
+                    }
+                });
+            });
+        });
+    </script>
+}

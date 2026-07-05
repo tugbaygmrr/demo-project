@@ -1,0 +1,32 @@
+## Build output
+bin/
+obj/
+publish/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+
+## SQLite runtime database (local data — not source; contains test residue)
+*.db
+*.db-shm
+*.db-wal
+
+## Logs & temp
+*.log
+run*.log
+
+## Local secrets / overrides (real secrets live in user-secrets / env vars)
+appsettings.*.local.json
+secrets.json
+
+## OS
+.DS_Store
+Thumbs.db
+desktop.ini

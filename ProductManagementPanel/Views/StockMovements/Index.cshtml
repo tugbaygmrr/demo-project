@@ -1,0 +1,82 @@
+@model PaginatedList<StockMovement>
+@{
+    ViewData["Title"] = "Stok Hareketleri";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="text-muted small">@L["Toplam {0} hareket", Model.TotalCount]</div>
+    <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> @L["Stok Hareketi Ekle"]</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        @if (Model.TotalCount == 0)
+        {
+            <div class="empty-state">
+                <i class="bi bi-arrow-down-up"></i>
+                <h5>@L["Henüz stok hareketi yok"]</h5>
+                <p class="text-muted">@L["İlk giriş/çıkış hareketini ekleyin."]</p>
+                <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> @L["Stok Hareketi Ekle"]</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@L["Ürün"]</th>
+                            <th class="text-center">@L["Hareket Türü"]</th>
+                            <th class="text-end">@L["Miktar"]</th>
+                            <th class="text-end">@L["Kalan Stok"]</th>
+                            <th>@L["Not"]</th>
+                            <th>@L["Kullanıcı"]</th>
+                            <th>@L["Zaman"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in Model.Items)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@L[m.Product?.Name ?? "—"]</td>
+                                <td class="text-center">
+                                    @if (m.Type == StockMovementType.In)
+                                    {
+                                        <span class="badge bg-success-subtle text-success"><i class="bi bi-arrow-down-left"></i> @L["Giriş"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger"><i class="bi bi-arrow-up-right"></i> @L["Çıkış"]</span>
+                                    }
+                                </td>
+                                <td class="text-end fw-semibold @(m.Type == StockMovementType.In ? "text-success" : "text-danger")">
+                                    @(m.Type == StockMovementType.In ? "+" : "−")@m.Quantity
+                                </td>
+                                <td class="text-end">@m.StockAfter</td>
+                                <td class="text-muted small text-truncate" style="max-width:220px;">@m.Note</td>
+                                <td class="small">@m.CreatedBy</td>
+                                <td class="text-muted small">@m.CreatedAt.ToLocalDateTime()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    @if (Model.TotalPages > 1)
+    {
+        <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="text-muted small">@L["Sayfa {0} / {1}", Model.PageIndex, Model.TotalPages]</span>
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageIndex - 1)">&laquo;</a>
+                    </li>
+                    <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageIndex + 1)">&raquo;</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    }
+</div>

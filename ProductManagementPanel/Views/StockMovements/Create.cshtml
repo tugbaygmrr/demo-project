@@ -1,0 +1,74 @@
+@model StockMovementFormViewModel
+@{
+    ViewData["Title"] = "Stok Hareketi Ekle";
+    var products = ViewBag.Products as IEnumerable<Product> ?? Enumerable.Empty<Product>();
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-xl-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white"><h5 class="mb-0"><i class="bi bi-arrow-down-up"></i> @L["Yeni Stok Hareketi"]</h5></div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="ProductId" class="form-label"></label>
+                        <select asp-for="ProductId" class="form-select" id="productSelect">
+                            <option value="">@L["-- Seçin --"]</option>
+                            @foreach (var p in products)
+                            {
+                                <option value="@p.Id" data-stock="@p.StockQuantity">@L[p.Name] (@L["Stok"]: @p.StockQuantity)</option>
+                            }
+                        </select>
+                        <span asp-validation-for="ProductId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label asp-for="Type" class="form-label"></label>
+                            <select asp-for="Type" class="form-select">
+                                <option value="@((int)StockMovementType.In)">@L["Giriş"]</option>
+                                <option value="@((int)StockMovementType.Out)">@L["Çıkış"]</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Quantity" class="form-label"></label>
+                            <input asp-for="Quantity" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="Quantity" class="text-danger small"></span>
+                            <div class="form-text" id="stockHint"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 mt-3">
+                        <label asp-for="Note" class="form-label"></label>
+                        <input asp-for="Note" class="form-control" placeholder="@L["örn. tedarikçiden gelen sevkiyat"]" />
+                        <span asp-validation-for="Note" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary" onclick="window.showLoading()">
+                            <i class="bi bi-check-lg"></i> @L["Kaydet"]
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">@L["Vazgeç"]</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const sel = document.getElementById('productSelect');
+        const hint = document.getElementById('stockHint');
+        function showStock() {
+            const opt = sel.options[sel.selectedIndex];
+            const stock = opt ? opt.dataset.stock : null;
+            hint.textContent = stock != null && stock !== '' ? '@L["Mevcut stok"]: ' + stock : '';
+        }
+        sel?.addEventListener('change', showStock);
+        showStock();
+    </script>
+}

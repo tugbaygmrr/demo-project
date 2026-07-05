@@ -1,0 +1,66 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Hesap Oluştur";
+    Layout = "_AuthLayout";
+}
+
+<h4 class="auth-title">@L["Hesabınızı oluşturun"]</h4>
+<p class="text-muted small mb-4">@L["Yalnızca birkaç saniye sürer."]</p>
+
+<form asp-action="Register" method="post" class="auth-form">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label">@L["Ad Soyad"]</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input asp-for="FullName" class="form-control" placeholder="@L["Ad Soyad"]" autofocus />
+        </div>
+        <span asp-validation-for="FullName" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">@L["E-posta"]</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input asp-for="Email" class="form-control" placeholder="ornek@eposta.com" />
+        </div>
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label">@L["Şifre"]</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input asp-for="Password" id="Password" class="form-control" placeholder="@L["En az 6 karakter"]" />
+            <button type="button" class="btn btn-outline-secondary pw-toggle" data-target="Password" tabindex="-1">
+                <i class="bi bi-eye"></i>
+            </button>
+        </div>
+        <span asp-validation-for="Password" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ConfirmPassword" class="form-label">@L["Şifre (Tekrar)"]</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            <input asp-for="ConfirmPassword" id="ConfirmPassword" class="form-control" />
+            <button type="button" class="btn btn-outline-secondary pw-toggle" data-target="ConfirmPassword" tabindex="-1">
+                <i class="bi bi-eye"></i>
+            </button>
+        </div>
+        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">
+        <i class="bi bi-person-plus me-1"></i> @L["Hesap Oluştur"]
+    </button>
+</form>
+
+<p class="text-center text-muted small mt-4 mb-0">
+    @L["Zaten kayıtlı mısınız?"] <a asp-action="Login" class="text-accent fw-semibold">@L["Giriş yapın"]</a>
+</p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

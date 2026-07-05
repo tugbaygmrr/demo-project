@@ -1,0 +1,71 @@
+@model UserEditViewModel
+@{
+    ViewData["Title"] = "Kullanıcıyı Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-xl-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex align-items-center gap-2">
+                <span class="avatar">@((Model.FullName ?? Model.Email).Substring(0, 1).ToUpper())</span>
+                <div>
+                    <h5 class="mb-0">@(string.IsNullOrWhiteSpace(Model.FullName) ? Model.Email : Model.FullName)</h5>
+                    <div class="text-muted small">@Model.Email</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="Email" />
+                    <input type="hidden" asp-for="FullName" />
+                    <input type="hidden" asp-for="IsSelf" />
+
+                    @if (Model.IsSelf)
+                    {
+                        <div class="alert alert-info py-2 small">
+                            <i class="bi bi-info-circle"></i> @L["Bu sizin hesabınız — kendi yönetici rolünüzü kaldıramaz veya hesabınızı pasifleştiremezsiniz."]
+                        </div>
+                    }
+
+                    <label class="form-label fw-semibold">@L["Roller"]</label>
+                    <div class="mb-4">
+                        @foreach (var role in Model.AllRoles)
+                        {
+                            var selected = Model.SelectedRoles.Contains(role);
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="SelectedRoles" value="@role"
+                                       id="role_@role" checked="@selected" />
+                                <label class="form-check-label" for="role_@role">
+                                    @(role == Roles.Admin ? L["Yönetici"] : L["Kullanıcı"])
+                                    <span class="text-muted small">(@role)</span>
+                                </label>
+                            </div>
+                        }
+                    </div>
+
+                    <label class="form-label fw-semibold">@L["Hesap Durumu"]</label>
+                    <div class="form-check form-switch mb-4">
+                        @if (Model.IsSelf)
+                        {
+                            <input class="form-check-input" type="checkbox" role="switch" id="isActive" checked disabled />
+                            <input type="hidden" name="IsActive" value="true" />
+                        }
+                        else
+                        {
+                            <input class="form-check-input" type="checkbox" role="switch" name="IsActive" value="true" id="isActive" checked="@Model.IsActive" />
+                        }
+                        <label class="form-check-label" for="isActive">@L["Aktif hesap"]</label>
+                        <div class="form-text">@L["Pasif hesaplar giriş yapamaz."]</div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary" onclick="window.showLoading()">
+                            <i class="bi bi-check-lg"></i> @L["Değişiklikleri Kaydet"]
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">@L["Vazgeç"]</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

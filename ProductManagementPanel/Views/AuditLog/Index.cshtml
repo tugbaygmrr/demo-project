@@ -1,0 +1,93 @@
+@model PaginatedList<AuditLog>
+@{
+    ViewData["Title"] = "Denetim Kayıtları";
+    var actionTypes = ViewBag.ActionTypes as IEnumerable<string> ?? Enumerable.Empty<string>();
+    var selected = ViewBag.SelectedAction as string;
+
+    string Badge(string action) => action switch
+    {
+        AuditActions.ProductCreated => "bg-success-subtle text-success",
+        AuditActions.ProductUpdated => "bg-info-subtle text-info",
+        AuditActions.ProductDeleted => "bg-danger-subtle text-danger",
+        AuditActions.UserLogin => "bg-primary-subtle text-primary",
+        AuditActions.UserLogout => "bg-secondary-subtle text-secondary",
+        AuditActions.CategoryCreated => "bg-success-subtle text-success",
+        AuditActions.CategoryUpdated => "bg-info-subtle text-info",
+        AuditActions.CategoryDeleted => "bg-danger-subtle text-danger",
+        AuditActions.UserUpdated => "bg-info-subtle text-info",
+        AuditActions.UserDeleted => "bg-danger-subtle text-danger",
+        AuditActions.StockIn => "bg-success-subtle text-success",
+        AuditActions.StockOut => "bg-warning-subtle text-warning-emphasis",
+        AuditActions.SupplierCreated => "bg-success-subtle text-success",
+        AuditActions.SupplierUpdated => "bg-info-subtle text-info",
+        AuditActions.SupplierDeleted => "bg-danger-subtle text-danger",
+        _ => "bg-light text-dark"
+    };
+}
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small text-muted mb-1">@L["İşleme göre filtrele"]</label>
+                <select name="actionType" class="form-select" onchange="this.form.submit()">
+                    <option value="">@L["Tüm işlemler"]</option>
+                    @foreach (var a in actionTypes)
+                    {
+                        <option value="@a" selected="@(a == selected)">@L[a]</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i> @L["Filtrele"]</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        @if (Model.TotalCount == 0)
+        {
+            <div class="empty-state"><i class="bi bi-clock-history"></i><h5>@L["Denetim kaydı yok"]</h5><p class="text-muted">@L["Kullanıcılar işlem yaptıkça kayıtlar burada görünecek."]</p></div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr><th>@L["İşlem"]</th><th>@L["Varlık"]</th><th>@L["Kullanıcı"]</th><th>@L["Detay"]</th><th>@L["Zaman"]</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var log in Model.Items)
+                        {
+                            <tr>
+                                <td><span class="badge @Badge(log.ActionType)">@L[log.ActionType]</span></td>
+                                <td class="small">@log.EntityName @(log.EntityId is not null ? $"#{log.EntityId}" : "")</td>
+                                <td class="small">@log.UserEmail</td>
+                                <td class="small text-muted text-truncate" style="max-width:320px;">@log.Details</td>
+                                <td class="small text-muted">@log.Timestamp.ToLocalDateTime()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    @if (Model.TotalPages > 1)
+    {
+        <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="text-muted small">@L["Sayfa {0} / {1}", Model.PageIndex, Model.TotalPages]</span>
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-actionType="@selected" asp-route-page="@(Model.PageIndex - 1)">&laquo;</a>
+                    </li>
+                    <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-actionType="@selected" asp-route-page="@(Model.PageIndex + 1)">&raquo;</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    }
+</div>

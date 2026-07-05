@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Excel'den İçe Aktar";
+    var imported = ViewBag.Imported as int?;
+    var errors = ViewBag.Errors as List<string> ?? new List<string>();
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white"><h5 class="mb-0"><i class="bi bi-file-earmark-excel"></i> @L["Excel'den Ürün İçe Aktar"]</h5></div>
+            <div class="card-body">
+                <p class="text-muted small">
+                    @L[".xlsx dosyası yükleyin. Sütun sırası: Ad, Açıklama, Fiyat, Stok, Kategori. İlk satır başlık kabul edilir. Tanımlı olmayan kategoriler otomatik oluşturulur."]
+                </p>
+                <a asp-action="Template" class="btn btn-outline-secondary btn-sm mb-3" download>
+                    <i class="bi bi-download"></i> @L["Boş şablon indir"]
+                </a>
+
+                <form asp-action="Import" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div class="input-group">
+                        <input type="file" name="file" accept=".xlsx" class="form-control" required />
+                        <button type="submit" class="btn btn-primary" onclick="window.showLoading()">
+                            <i class="bi bi-upload"></i> @L["İçe Aktar"]
+                        </button>
+                    </div>
+                </form>
+
+                @if (imported.HasValue)
+                {
+                    <div class="alert alert-success mt-3 mb-0 py-2">
+                        <i class="bi bi-check-circle"></i> @L["{0} ürün başarıyla içe aktarıldı.", imported.Value]
+                    </div>
+                    @if (errors.Any())
+                    {
+                        <div class="alert alert-warning mt-2 mb-0 py-2 small">
+                            <div class="fw-semibold mb-1">@L["{0} satır atlandı:", errors.Count]</div>
+                            <ul class="mb-0">
+                                @foreach (var e in errors.Take(20))
+                                {
+                                    <li>@L["Satır"] @e</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                }
+            </div>
+            <div class="card-footer bg-white">
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> @L["Listeye dön"]</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+## .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+publish/
+
+## Rider
+.idea/
+
+## User-specific / secrets
+appsettings.*.local.json
+secrets.json
